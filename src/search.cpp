@@ -1084,7 +1084,7 @@ Value Search::Worker::search(
         assert(probCutBeta < VALUE_INFINITE && probCutBeta > beta);
 
         MovePicker mp(pos, ttData.move, probCutBeta - ss->staticEval, &captureHistory);
-        Depth      probCutDepth = depth - (improving ? 5 + ttCapture : 3);
+        Depth      probCutDepth = depth - (improving ? 5 - ttCapture : 3);
 
         while ((move = mp.next_move()) != Move::none())
         {
