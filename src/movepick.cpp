@@ -229,8 +229,8 @@ ExtMove* MovePicker::generate_and_score() {
             // histories
             int value = 2 * (*mainHist)[m.raw()];
             value += 2 * (*pawnHist)[pc][to];
-            value += 2 * (*ch0)[pc][to];
-            value += 2 * (*ch1)[pc][to];
+            value += (*ch0)[pc][to];
+            value += (*ch1)[pc][to];
             value += (*ch2)[pc][to];
             value += (*ch3)[pc][to];
             value += (*ch5)[pc][to];
@@ -242,10 +242,6 @@ ExtMove* MovePicker::generate_and_score() {
 
             if (lph)
                 value += 8 * (*lph)[m.raw()] / (1 + ply);
-
-            // bonus for checks
-            if ((pos.check_squares(pt) & to) && pos.see_ge(m, -75))
-                value += 16384;
 
             m.value = value;
         }
