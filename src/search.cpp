@@ -1605,8 +1605,8 @@ moves_loop:  // When in check, search starts here
                 }
 
                 // Reduce other moves if we have found at least one score improvement
-                if (depth > 3 && depth < 12 && !is_decisive(value))
-                    depth -= 3;
+                if (depth > 4 && depth < 16 && !is_decisive(value))
+                    depth -= 4;
 
                 assert(depth > 0);
                 alpha = value;  // Update alpha! Always alpha < beta
