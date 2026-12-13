@@ -121,6 +121,7 @@ struct Stack {
     int                       ply;
     Move                      currentMove;
     Move                      excludedMove;
+    Move                      ttMove;
     Value                     staticEval;
     int                       statScore;
     int                       moveCount;
@@ -131,6 +132,7 @@ struct Stack {
     int                       cutoffCnt;
     int                       reduction;
     int                       priorNMPFailHigh;
+    int                       refutedTtMoves;
 };
 
 

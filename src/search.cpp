@@ -858,6 +858,7 @@ Value Search::Worker::search(
     ss->statScore              = 0;
     (ss + 2)->cutoffCnt        = 0;
     (ss + 1)->priorNMPFailHigh = 0;
+    (ss + 2)->refutedTtMoves   = 0;
 
     const auto correctionValue = correction_value(*this, pos, ss);
 
@@ -871,6 +872,7 @@ Value Search::Worker::search(
     ttData.value = ttHit ? value_from_tt(ttData.value, ss->ply, pos.rule50_count()) : VALUE_NONE;
     ss->ttPv     = excludedMove ? ss->ttPv : PvNode || (ttHit && ttData.is_pv);
     ttCapture    = ttData.move && pos.capture_stage(ttData.move);
+    ss->ttMove   = ttData.move;
 
     // Step 5. Static evaluation of the position
     Value unadjustedStaticEval = VALUE_NONE;
@@ -1409,7 +1411,7 @@ moves_loop:  // When in check, search starts here
 
             // For first picked move (ttMove) reduce reduction
             else if (move == ttData.move)
-                r -= 1909;
+                r -= 1909 - 1024 * ((ss + 1)->refutedTtMoves > 1);
 
             if (capture)
                 ss->statScore =
@@ -1605,6 +1607,7 @@ moves_loop:  // When in check, search starts here
                 {
                     // (*Scaler) Infrequent and small updates scale well
                     ss->cutoffCnt += (extension < 2) || PvNode;
+                    ss->refutedTtMoves += ((ss - 1)->currentMove == (ss - 1)->ttMove);
                     assert(value >= beta);  // Fail high
                     break;
                 }
