@@ -1139,7 +1139,7 @@ Value Search::Worker::search(
             if (nmpMinPly || depth < 16)
             {
                 ++ss->priorNMPFailHigh;
-                return std::max(nullValue, ss->staticEval);
+                return std::max(nullValue, (nullValue + ss->staticEval) / 2);
             }
 
             // Recursive verification is not allowed
