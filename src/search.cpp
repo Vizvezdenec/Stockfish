@@ -1175,6 +1175,8 @@ Value Search::Worker::search(
         // to hold beta, so search the rest of the node one ply shallower.
         else if (nullValue >= beta - 57 && depth >= 2)
             depth--;
+        else if (nullValue <= beta - 552 && depth <= 4)
+            depth++;
     }
 
     improving |= ss->staticEval >= beta;
